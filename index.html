@@ -6,7 +6,7 @@
 #resume{position:fixed;z-index:5;left:10px;bottom:10px;width:86px;height:83px;display:grid;place-items:center;align-content:center;gap:3px;animation:fly 8s linear infinite;touch-action:manipulation}
 #resume svg{overflow:visible;width:84px;height:58px;filter:drop-shadow(0 2px 4px #0009)}
 
-@keyframes fly{0%{transform:translate(0,0);opacity:0}3%,97%{opacity:1}100%{transform:translate(calc(100vw - 178px),calc(103px - 100vh));transform:translate(calc(100vw - 178px),calc(103px - 100dvh));opacity:0}}
+@keyframes fly{0%{transform:translate(0,0);opacity:0}3%,97%{opacity:1}100%{transform:translate(calc(100vw - 114px),calc(114px - 100vh));transform:translate(calc(100vw - 114px),calc(114px - 100dvh));opacity:0}}
 #resume:focus-visible,#resume:active,body:has(dialog[open]) #resume{animation-play-state:paused;opacity:1!important}
 @media(hover:hover){#resume:hover{animation-play-state:paused;opacity:1!important}}
 @media(prefers-reduced-motion:reduce){#resume{animation:none}}
@@ -128,13 +128,13 @@ body:has(dialog[open]){overflow:hidden}
 #close{width:44px;height:44px}
 #resume{bottom:calc(75px + env(safe-area-inset-bottom));width:68px;height:64px;animation-name:phoneRun}
 #resume svg{width:66px;height:48px}
-@keyframes phoneRun{0%{opacity:0;transform:translate(0,0)}4%,96%{opacity:1}100%{opacity:0;transform:translate(calc(100vw - 136px),calc(198px + env(safe-area-inset-bottom) + env(safe-area-inset-top) - 100dvh))}}
+@keyframes phoneRun{0%{opacity:0;transform:translate(0,0)}4%,96%{opacity:1}100%{opacity:0;transform:translate(calc(100vw - 84px),calc(198px + env(safe-area-inset-bottom) + env(safe-area-inset-top) - 100dvh))}}
 }
 @media(max-width:760px) and (prefers-reduced-motion:reduce){#resume{animation:none}}
 @media(max-height:500px) and (orientation:landscape){header{padding-top:85px}header h1{font-size:68px}#resume{scale:.75}}
 @media(max-width:760px){
 #resume{position:absolute;z-index:2;top:calc(clamp(172px,28svh,310px) - 68px);bottom:auto}
-@keyframes phoneRun{0%{opacity:0;transform:translate(0,0)}4%,96%{opacity:1}100%{opacity:0;transform:translate(calc(100vw - 136px),calc(124px + env(safe-area-inset-top) - clamp(172px,28svh,310px)))}}
+@keyframes phoneRun{0%{opacity:0;transform:translate(0,0)}4%,96%{opacity:1}100%{opacity:0;transform:translate(calc(100vw - 84px),calc(124px + env(safe-area-inset-top) - clamp(172px,28svh,310px)))}}
 }
 @media(max-width:760px) and (max-height:500px) and (orientation:landscape){header{padding-top:172px}}
 dialog:has([download]){width:min(96vw,890px);max-height:91dvh}dialog:has([download]) .btn{font-size:16px;padding:12px 14px}
@@ -143,32 +143,17 @@ dialog:has([download]){width:min(96vw,890px);max-height:91dvh}dialog:has([downlo
 #skills article:is(:hover,:focus-within){border-color:#ff4555bb;box-shadow:0 0 23px #e509144a,inset 0 0 25px #e5091412}
 #skills article h3{margin-top:0;text-shadow:0 0 13px #ff39462b}
 @media(max-width:760px){#skills .grid{gap:16px}}
-#resume{width:158px;height:84px}
-#resume svg{width:100%;height:auto}
-#resume .runner{animation:hop .27s ease-in-out infinite alternate}
-#resume .thigh{transform-origin:33px 65px;animation:step .54s infinite ease-in-out}
-#resume .calf{transform-origin:33px 78px;animation:bend .54s infinite ease-in-out}
-#resume .reverse,#resume .reverse .calf{animation-delay:-.27s}
-#resume .swordswoman{animation-delay:-.13s}
-#resume .swordswoman .thigh,#resume .swordswoman .calf{animation-delay:-.13s}
-#resume .swordswoman .reverse,#resume .swordswoman .reverse .calf{animation-delay:-.4s}
-#resume .locks{transform-origin:35px 50px;animation:pump .54s infinite ease-in-out}
-#resume .swordArm{transform-origin:35px 50px;animation:sabre .54s ease-in-out infinite alternate}@keyframes sabre{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
-#resume .locks{transform-origin:25px 17px}
-#resume .letter{transform-origin:49px 65px;transition:transform .2s}
-#resume .caption{opacity:0}
-#resume .eyes{transition:transform .2s}
+#resume{width:94px;height:94px}
+#resume .runArt,#resume .sketch{position:absolute;inset:0;pointer-events:none}
+.runArt{background:url(courier.png) 0 0/400% 200% no-repeat;animation:mangaRun .68s steps(1,end) infinite;filter:drop-shadow(0 0 2px #fff9) drop-shadow(0 3px 4px #000a)}
+@keyframes mangaRun{0%{background-position:0 0}12.5%{background-position:33.333% 0}25%{background-position:66.667% 0}37.5%{background-position:100% 0}50%{background-position:0 100%}62.5%{background-position:33.333% 100%}75%{background-position:66.667% 100%}87.5%{background-position:100% 100%}}
+.sketch{opacity:0;background:url(portrait.png) center 15%/cover;border-radius:50%;border:2px solid #ff3346;box-shadow:0 0 14px #e5091466;transition:opacity .12s}
+.sketch b{position:absolute;bottom:-3px;left:50%;transform:translateX(-50%);font:bold 14px Arial;color:#211619;letter-spacing:0;background:#fff8e7;padding:4px 10px;border-radius:4px;box-shadow:0 2px 5px #0008}
 #resume:is(.near,:active,:focus-visible){animation-play-state:paused;opacity:1!important}
-#resume:is(.near,:active,:focus-visible) svg *{animation-play-state:paused}
-#resume:is(.near,:active,:focus-visible) .letter{transform:translateX(-12px) scale(1.25)}
-#resume:is(.near,:active,:focus-visible) .eyes{transform:translateX(-7px)}
-#resume:is(.near,:active,:focus-visible) .caption{opacity:1}
-@keyframes hop{from{transform:translateY(-3px)}to{transform:translateY(2px)}}
-@keyframes step{0%,100%{transform:rotate(-54deg)}50%{transform:rotate(39deg)}}
-@keyframes bend{0%,100%{transform:rotate(29deg)}25%{transform:rotate(5deg)}55%{transform:rotate(46deg)}80%{transform:rotate(87deg)}}
-@keyframes pump{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(23deg)}}
-@media(max-width:760px){#resume{width:116px;height:62px}}
-@media(prefers-reduced-motion:reduce){#resume svg *{animation:none!important;transition:none!important}}
+#resume:is(.near,:active,:focus-visible) .runArt{opacity:0;animation-play-state:paused}
+#resume:is(.near,:active,:focus-visible) .sketch{opacity:1}
+@media(max-width:760px){#resume{width:60px;height:60px}.sketch b{font-size:12px;padding:3px 6px}}
+@media(prefers-reduced-motion:reduce){.runArt{animation:none}.sketch{transition:none}}
 </style>
 <nav><a href="#home"><b>PREET</b></a><div><a href="#home"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/></svg>Home</a><a href="#projects"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4H21V20H3ZM9 8L16 12L9 16Z"/></svg>Projects</a><a href="#experience"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7H21V20H3ZM8 7V4H16V7M3 12H21M12 11V14"/></svg>Experience</a><a href="#skills"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 6L2 12L8 18M16 6L22 12L16 18M14 3L10 21"/></svg>Skills</a><a href="#contact"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5H22V19H2ZM2 6L12 13L22 6"/></svg>Contact</a></div><button aria-label="Search projects" id="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7.5"/><path d="M16 16l6 6"/></svg></button><button class="phoneResume" onclick="document.getElementById('resume').click()">Resume</button><button class="avatar" onclick="about()" aria-label="About Preet">PS</button></nav>
 <header id="home"><small><i></i>DATA ANALYST &nbsp; / &nbsp; DALLAS, TX</small><h1>Preet Shah</h1><p>I use data to solve business problems. I help healthcare teams uncover missed payments and sales teams identify which territories need attention.</p><div class="actions"><a class="btn primary" href="#projects"><svg viewBox="0 0 24 24"><path d="M4 2L22 12 4 22Z"/></svg>View projects</a><button class="btn" onclick="about()"><svg viewBox="0 0 24 24" stroke="white" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 6v2"/></svg>About me</button></div></header>
@@ -181,27 +166,7 @@ dialog:has([download]){width:min(96vw,890px);max-height:91dvh}dialog:has([downlo
 <article><h3>Machine learning</h3><p>PyTorch, TensorFlow, Hugging Face, statistical analysis and A/B testing.</p><button class="btn" onclick="show(3)">Explore SmartMeter</button></article></div></section>
 <section><h2>Education & certification</h2><div class="grid"><article><h3>MS in Computer Science</h3><p>University of Texas at Arlington · 2024–2026<br>GPA 3.7 / 4.0</p></article><article><h3>Claude Code 101</h3><p>Claude Academy · December 2026</p><a href="https://academy.claude.com/verify/2275b43796f7e43d6d2ae4666dd7f0d9">Verify certificate</a></article></div></section></main>
 <footer id="contact"><h2>Get in touch</h2><a href="mailto:shahpreetparimal@gmail.com">shahpreetparimal@gmail.com</a><a href="https://linkedin.com/in/preetshah15">LinkedIn</a><a href="https://github.com/preetshah09">GitHub</a></footer>
-<button type="button" id="resume" aria-label="Open Resume" aria-haspopup="dialog"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 187 104" aria-hidden="true"><g stroke="#18152b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(72 3)"><g class="runner swordswoman">
-<g class="thigh reverse" transform="rotate(40 33 65)"><path stroke="#19182d" stroke-width="12" d="M33 64v14"/><g class="calf" transform="rotate(37 33 78)"><path stroke="#35324b" stroke-width="10" d="M33 78v12"/><path fill="#fff5da" d="M28 87h10l5 4q4 5-3 5H28z"/></g></g><g class="thigh " transform="rotate(-43 33 65)"><path stroke="#19182d" stroke-width="12" d="M33 64v14"/><g class="calf" transform="rotate(37 33 78)"><path stroke="#35324b" stroke-width="10" d="M33 78v12"/><path fill="#fff5da" d="M28 87h10l5 4q4 5-3 5H28z"/></g></g>
-<path fill="#137c91" d="M33 42L22 68Q34 75 50 67L48 41Z"/>
-<g class="swordArm"><path fill="#137c91" d="M35 46L17 52L9 46L4 53L15 63L37 56Z"/><g transform="translate(6 49) rotate(23)">
-<path d="M-15 -5Q-53 -3 -80 -13Q-68 1 -15 5Z" fill="#91cfff"/>
-<path d="M-73 -8Q-56 1 -16 2" fill="none" stroke="white" stroke-width="3"/>
-<rect x="-15" y="-3" width="34" height="7" rx="2" fill="#253557"/>
-<path d="M-10 -2l4 5 4-5 4 5 4-5 4 5 4-5" stroke="#5de4eb" fill="none"/>
-<rect x="-19" y="-10" width="6" height="21" rx="3" fill="#ffd053"/>
-<rect x="16" y="-4" width="5" height="9" rx="1" fill="#ffd053"/></g>
-<path fill="#ffca99" d="M4 54Q-3 48 5 44L10 46Z"/></g>
-<path fill="#ff4558" d="M43 44Q16 30 -7 41L-19 24L-10 27L-12 21Q12 36 43 44Z"/>
-<path class="locks" fill="#593483" d="M32 14Q-1 3 3 29L0 38Q18 39 23 23L34 24Z"/><circle cx="25" cy="17" r="7" fill="#ffc347"/>
-<path fill="#ffceaa" d="M25 22Q24 46 46 46Q67 46 63 22Q59 1 36 11Z"/>
-<path fill="#593483" d="M27 42Q12 20 30 8Q52 -5 66 18L68 26Q55 24 50 14L48 24L40 19Q39 31 27 42Z"/>
-<path stroke="#ad78e2" stroke-width="3" fill="none" d="M32 14Q39 9 47 11"/>
-<circle cx="30" cy="34" r="5" fill="#ffceaa"/>
-<g class="eyes" fill="#201832" stroke="none"><ellipse cx="45" cy="31" rx="3.5" ry="5.6"/><ellipse cx="59" cy="30" rx="2.9" ry="5"/><circle fill="white" cx="46" cy="29" r="1.5"/><circle fill="white" cx="60" cy="28" r="1.3"/><ellipse fill="#f4948c" cx="41" cy="38" rx="4" ry="2"/><path d="M49 37q4 5 8-1" fill="none" stroke="#462632"/></g>
-<path fill="#ff4558" d="M28 41Q37 47 52 44L50 50Q34 54 26 46Z"/>
-<g class="letter"><rect x="46" y="43" width="63" height="33" rx="4" fill="#fff8df"/><path d="M48 46L77 63L107 46M48 73L66 59M107 73L89 59" fill="none" stroke="#dab278"/><circle class="seal" cx="77" cy="61" r="6" fill="#da233b" stroke="none"/><g class="caption" stroke="none"><rect x="48" y="50" width="59" height="20" fill="#fff8df"/><text x="77.5" y="65" font-family="Arial,sans-serif" font-weight="bold" font-size="14" text-anchor="middle" fill="#251832">Resume</text></g><circle cx="49" cy="65" r="5" fill="#ffceaa"/></g><path d="M33 54L38 63L44 64" stroke="#137c91" stroke-width="9" fill="none"/>
-</g></g></g></svg>
+<button type="button" id="resume" aria-label="Open Resume" aria-haspopup="dialog"><span class="runArt" aria-hidden="true"></span><span class="sketch" aria-hidden="true"><b>Resume</b></span>
 </button>
 <dialog aria-labelledby="title"><button id="close" aria-label="Close">×</button><div id="body"></div></dialog>
 <script>
@@ -300,7 +265,7 @@ function trackCourier(){
  if(!cursor||d.open)return
  const box=courier.getBoundingClientRect()
  const distance=Math.hypot(cursor.x-box.left-box.width/2,cursor.y-box.top-box.height/2)
- const near=distance<(courier.classList.contains('near')?110:93)
+ const near=distance<(courier.classList.contains('near')?90:72)
  courier.classList.toggle('near',near)
  if(!near&&!matchMedia('(prefers-reduced-motion: reduce)').matches)frame=requestAnimationFrame(trackCourier)
 }

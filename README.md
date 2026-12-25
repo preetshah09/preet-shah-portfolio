@@ -1,6 +1,6 @@
 # Preet Shah | Data analytics portfolio
 
-A responsive portfolio with project demos, expandable work experience, and a résumé delivered by an animated swordswoman.
+A responsive portfolio with project demos, expandable work experience, and a résumé delivered by an animated manga courier.
 
 Open `index.html` in a browser or run `python3 -m http.server 8000` and visit http://localhost:8000. No build step is required.
 
