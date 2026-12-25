@@ -148,11 +148,13 @@ dialog:has([download]){width:min(96vw,890px);max-height:91dvh}dialog:has([downlo
 #resume .runArt{width:50%;aspect-ratio:1;background:url(tanjiro.png) 0 0/400% 200% no-repeat;animation:mangaRun .68s steps(1,end) infinite;filter:drop-shadow(0 0 2px #fff8) drop-shadow(0 3px 4px #0009)}
 #resume .lead{background-image:url(nezuko.png);animation-delay:-.26s;animation-duration:.61s}
 @keyframes mangaRun{0%{background-position:0 0}12.5%{background-position:33.333% 0}25%{background-position:66.667% 0}37.5%{background-position:100% 0}50%{background-position:0 100%}62.5%{background-position:33.333% 100%}75%{background-position:66.667% 100%}87.5%{background-position:100% 100%}}
-#resume:is(.near,:active,:focus-visible){animation-play-state:paused;opacity:1!important}
-#resume:is(.near,:active,:focus-visible) .runArt{animation-play-state:paused}
-#resumePeek{position:fixed;z-index:12;width:min(375px,46vw,62dvh);padding:10px;background:#181818;border:1px solid #686868;border-radius:10px;box-shadow:0 10px 45px #000b}
-#resumePeek img{width:100%;display:block;border-radius:3px}
-#resumePeek button{display:block;width:100%;padding:10px 0 2px;font-weight:bold}
+
+#resume .greeting{position:absolute;inset:0;pointer-events:none;background:url(greeting.png) center bottom/contain no-repeat;opacity:0;transform:scaleX(.8);transition:opacity .12s,transform .18s ease-out;filter:drop-shadow(0 2px 3px #0009)}
+#resume .runArt{transition:opacity .1s}
+#resume:is(:focus-visible,:active,.facing){animation-play-state:paused;opacity:1!important}
+#resume:is(:focus-visible,:active,.facing) .runArt{opacity:0;animation-play-state:paused}
+#resume:is(:focus-visible,:active,.facing) .greeting{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){#resume .greeting,#resume .runArt{transition:none}}
 @media(max-width:760px){#resume{width:192px;height:96px}}
 @media(prefers-reduced-motion:reduce){#resume .runArt{animation:none}}
 </style>
@@ -167,7 +169,7 @@ dialog:has([download]){width:min(96vw,890px);max-height:91dvh}dialog:has([downlo
 <article><h3>Machine learning</h3><p>PyTorch, TensorFlow, Hugging Face, statistical analysis and A/B testing.</p><button class="btn" onclick="show(3)">Explore SmartMeter</button></article></div></section>
 <section><h2>Education & certification</h2><div class="grid"><article><h3>MS in Computer Science</h3><p>University of Texas at Arlington · 2024–2026<br>GPA 3.7 / 4.0</p></article><article><h3>Claude Code 101</h3><p>Claude Academy · December 2026</p><a href="https://academy.claude.com/verify/2275b43796f7e43d6d2ae4666dd7f0d9">Verify certificate</a></article></div></section></main>
 <footer id="contact"><h2>Get in touch</h2><a href="mailto:shahpreetparimal@gmail.com">shahpreetparimal@gmail.com</a><a href="https://linkedin.com/in/preetshah15">LinkedIn</a><a href="https://github.com/preetshah09">GitHub</a></footer>
-<button type="button" id="resume" aria-label="Open Resume" aria-haspopup="dialog"><span class="runArt" aria-hidden="true"></span><span class="runArt lead" aria-hidden="true"></span></button><aside id="resumePeek" hidden><button type="button" aria-label="Open full résumé"><img src="resume-preview.png" alt="Preet Shah résumé preview">View full résumé</button></aside>
+<button type="button" id="resume" aria-label="Open Resume" aria-haspopup="dialog"><span class="runArt" aria-hidden="true"></span><span class="runArt lead" aria-hidden="true"></span><span class="greeting" aria-hidden="true"></span></button>
 <dialog aria-labelledby="title"><button id="close" aria-label="Close">×</button><div id="body"></div></dialog>
 <script>
 const projects=[
@@ -180,7 +182,7 @@ const projects=[
 const $=s=>document.querySelector(s),rail=$('.rail'),d=$('dialog'),art=i=>'<div class="art" style="--x:'+i%3*50+'%;--y:'+Math.floor(i/3)*100+'%"></div>'
 rail.innerHTML=projects.map(([name,tools],i)=>'<button class="card" onclick="show('+i+')">'+art(i)+'<span>'+name+'<em>'+tools+'</em></span></button>').join('')
 function move(n){let max=rail.scrollWidth-rail.clientWidth;rail.scrollTo({left:n>0&&rail.scrollLeft>=max-2?0:n<0&&rail.scrollLeft<2?max:rail.scrollLeft+n*($('.card').offsetWidth+parseFloat(getComputedStyle(rail).gap)),behavior:'smooth'})}
-function modal(title,html,cover=''){dismissPeek();hidePreview();$('#body').innerHTML=cover+'<div class="info"><h2 id="title">'+title+'</h2>'+html+'</div>';if(!d.open)d.showModal();d.scrollTop=0}
+function modal(title,html,cover=''){hidePreview();$('#body').innerHTML=cover+'<div class="info"><h2 id="title">'+title+'</h2>'+html+'</div>';if(!d.open)d.showModal();d.scrollTop=0}
 const blurbs=[
 'Explore play calling across five NFL seasons and more than 1,500 games.',
 'Track unpaid claims, denials and payment matches across six simulated payers.',
@@ -260,36 +262,11 @@ highlight()
 
 const courier=$('#resume')
 
-const peek=$('#resumePeek')
-let leaveTimer
-function dismissPeek(){
- clearTimeout(leaveTimer)
- peek.hidden=true
- courier.classList.remove('near')
-}
-function revealPeek(e){
- if(d.open||e.pointerType==='touch')return
- clearTimeout(leaveTimer)
- if(!peek.hidden)return
- courier.classList.add('near')
- const b=courier.getBoundingClientRect()
- peek.hidden=false
- const w=peek.offsetWidth,h=peek.offsetHeight
- const x=b.right+w+10<innerWidth?b.right-3:b.left-w>8?b.left-w+3:b.left+(b.width-w)/2
- const y=b.right+w+10<innerWidth||b.left-w>8?b.top+(b.height-h)/2:b.top>h?b.top-h+3:b.bottom-3
- peek.style.left=Math.max(5,Math.min(x,innerWidth-w-5))+'px'
- peek.style.top=Math.max(5,Math.min(y,innerHeight-h-5))+'px'
-}
-for(const el of [courier,peek]){
- el.addEventListener('pointerenter',revealPeek)
- el.addEventListener('pointerleave',()=>{leaveTimer=setTimeout(dismissPeek,240)})
-}
-peek.querySelector('button').onclick=()=>courier.click()
-courier.addEventListener('click',dismissPeek)
-window.addEventListener('blur',dismissPeek)
-window.addEventListener('resize',dismissPeek)
-window.addEventListener('scroll',dismissPeek,{passive:true})
-window.addEventListener('keydown',e=>{if(e.key==='Escape')dismissPeek()})
+courier.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')courier.classList.add('facing')})
+function resumeRun(){courier.classList.remove('facing')}
+courier.addEventListener('pointerleave',resumeRun)
+courier.addEventListener('pointercancel',resumeRun)
+window.addEventListener('blur',resumeRun)
 const resumePDF='Preet-Shah-Resume.pdf'
 $('#resume').onclick=()=>{
 if(resumePDF){modal('Preet Shah · Resume','<div class="actions"><a class="btn primary" href="'+resumePDF+'" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="'+resumePDF+'" download="Preet-Shah-Resume.pdf">Download</a></div><a href="'+resumePDF+'" target="_blank" rel="noopener" aria-label="View full résumé PDF"><img src="resume-preview.png" alt="Preet Shah résumé, page 1 of 1" style="display:block;width:100%;margin-top:16px"></a>');return}
