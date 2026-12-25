@@ -149,18 +149,18 @@ dialog:has([download]){width:min(96vw,890px);max-height:91dvh}dialog:has([downlo
 #resume .thigh{transform-origin:33px 65px;animation:step .54s infinite ease-in-out}
 #resume .calf{transform-origin:33px 78px;animation:bend .54s infinite ease-in-out}
 #resume .reverse,#resume .reverse .calf{animation-delay:-.27s}
-#resume .sister{animation-delay:-.13s}
-#resume .sister .thigh,#resume .sister .calf{animation-delay:-.13s}
-#resume .sister .reverse,#resume .sister .reverse .calf{animation-delay:-.4s}
-#resume .swing,#resume .arm,#resume .locks{transform-origin:35px 50px;animation:pump .54s infinite ease-in-out}
-#resume .arm{animation-direction:reverse}
+#resume .swordswoman{animation-delay:-.13s}
+#resume .swordswoman .thigh,#resume .swordswoman .calf{animation-delay:-.13s}
+#resume .swordswoman .reverse,#resume .swordswoman .reverse .calf{animation-delay:-.4s}
+#resume .locks{transform-origin:35px 50px;animation:pump .54s infinite ease-in-out}
+#resume .swordArm{transform-origin:35px 50px;animation:sabre .54s ease-in-out infinite alternate}@keyframes sabre{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
 #resume .locks{transform-origin:25px 17px}
 #resume .letter{transform-origin:49px 65px;transition:transform .2s}
 #resume .caption{opacity:0}
 #resume .eyes{transition:transform .2s}
 #resume:is(.near,:active,:focus-visible){animation-play-state:paused;opacity:1!important}
 #resume:is(.near,:active,:focus-visible) svg *{animation-play-state:paused}
-#resume:is(.near,:active,:focus-visible) .letter{transform:translateX(-10px) scale(1.25)}
+#resume:is(.near,:active,:focus-visible) .letter{transform:translateX(-12px) scale(1.25)}
 #resume:is(.near,:active,:focus-visible) .eyes{transform:translateX(-7px)}
 #resume:is(.near,:active,:focus-visible) .caption{opacity:1}
 @keyframes hop{from{transform:translateY(-3px)}to{transform:translateY(2px)}}
@@ -181,32 +181,26 @@ dialog:has([download]){width:min(96vw,890px);max-height:91dvh}dialog:has([downlo
 <article><h3>Machine learning</h3><p>PyTorch, TensorFlow, Hugging Face, statistical analysis and A/B testing.</p><button class="btn" onclick="show(3)">Explore SmartMeter</button></article></div></section>
 <section><h2>Education & certification</h2><div class="grid"><article><h3>MS in Computer Science</h3><p>University of Texas at Arlington · 2024–2026<br>GPA 3.7 / 4.0</p></article><article><h3>Claude Code 101</h3><p>Claude Academy · December 2026</p><a href="https://academy.claude.com/verify/2275b43796f7e43d6d2ae4666dd7f0d9">Verify certificate</a></article></div></section></main>
 <footer id="contact"><h2>Get in touch</h2><a href="mailto:shahpreetparimal@gmail.com">shahpreetparimal@gmail.com</a><a href="https://linkedin.com/in/preetshah15">LinkedIn</a><a href="https://github.com/preetshah09">GitHub</a></footer>
-<button type="button" id="resume" aria-label="Open Resume" aria-haspopup="dialog"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 196 104" aria-hidden="true"><g stroke="#18152b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(3 0)"><g class="runner brother">
+<button type="button" id="resume" aria-label="Open Resume" aria-haspopup="dialog"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 187 104" aria-hidden="true"><g stroke="#18152b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(72 3)"><g class="runner swordswoman">
 <g class="thigh reverse" transform="rotate(40 33 65)"><path stroke="#19182d" stroke-width="12" d="M33 64v14"/><g class="calf" transform="rotate(37 33 78)"><path stroke="#35324b" stroke-width="10" d="M33 78v12"/><path fill="#fff5da" d="M28 87h10l5 4q4 5-3 5H28z"/></g></g><g class="thigh " transform="rotate(-43 33 65)"><path stroke="#19182d" stroke-width="12" d="M33 64v14"/><g class="calf" transform="rotate(37 33 78)"><path stroke="#35324b" stroke-width="10" d="M33 78v12"/><path fill="#fff5da" d="M28 87h10l5 4q4 5-3 5H28z"/></g></g>
-<path fill="#249fd0" d="M33 42L22 68Q34 75 50 67L48 41Z"/>
-<path class="arm" fill="#249fd0" d="M35 46L17 52L9 46L4 53L15 63L37 56Z"/><path fill="#ffca99" d="M4 54Q-3 48 5 44L10 46Z"/>
-<path fill="#ffbe33" d="M43 44Q20 37 2 46L12 37L4 35Q23 29 43 44Z"/>
-
-<path fill="#ffceaa" d="M25 22Q24 46 46 46Q67 46 63 22Q59 1 36 11Z"/>
-<path fill="#192745" d="M26 42L15 30L21 29L10 18L22 19L17 6L32 11L40 1L45 7Q65 3 69 24L59 19L58 25L48 17L37 30L34 24Z"/>
-<path stroke="#5575aa" stroke-width="3" fill="none" d="M32 14Q39 9 47 11"/>
-<circle cx="30" cy="34" r="5" fill="#ffceaa"/>
-<g class="eyes" fill="#201832" stroke="none"><ellipse cx="45" cy="31" rx="3.5" ry="5.6"/><ellipse cx="59" cy="30" rx="2.9" ry="5"/><circle fill="white" cx="46" cy="29" r="1.5"/><circle fill="white" cx="60" cy="28" r="1.3"/><ellipse fill="#f4948c" cx="41" cy="38" rx="4" ry="2"/><path d="M49 37q4 5 8-1" fill="none" stroke="#462632"/></g>
-<path fill="#ffc43e" d="M28 41Q37 47 52 44L50 50Q34 54 26 46Z"/>
-<g class="swing"><path fill="#249fd0" d="M40 49L52 58L62 49L69 56L53 69L34 58Z"/><circle cx="66" cy="50" r="5" fill="#ffceaa"/></g>
-</g></g><g transform="translate(81 3)"><g class="runner sister">
-<g class="thigh reverse" transform="rotate(40 33 65)"><path stroke="#19182d" stroke-width="12" d="M33 64v14"/><g class="calf" transform="rotate(37 33 78)"><path stroke="#35324b" stroke-width="10" d="M33 78v12"/><path fill="#fff5da" d="M28 87h10l5 4q4 5-3 5H28z"/></g></g><g class="thigh " transform="rotate(-43 33 65)"><path stroke="#19182d" stroke-width="12" d="M33 64v14"/><g class="calf" transform="rotate(37 33 78)"><path stroke="#35324b" stroke-width="10" d="M33 78v12"/><path fill="#fff5da" d="M28 87h10l5 4q4 5-3 5H28z"/></g></g>
-<path fill="#f04b62" d="M33 42L22 68Q34 75 50 67L48 41Z"/>
-<path class="arm" fill="#f04b62" d="M35 46L17 52L9 46L4 53L15 63L37 56Z"/><path fill="#ffca99" d="M4 54Q-3 48 5 44L10 46Z"/>
-<path fill="#ffbe33" d="M43 44Q20 37 2 46L12 37L4 35Q23 29 43 44Z"/>
+<path fill="#137c91" d="M33 42L22 68Q34 75 50 67L48 41Z"/>
+<g class="swordArm"><path fill="#137c91" d="M35 46L17 52L9 46L4 53L15 63L37 56Z"/><g transform="translate(6 49) rotate(23)">
+<path d="M-15 -5Q-53 -3 -80 -13Q-68 1 -15 5Z" fill="#91cfff"/>
+<path d="M-73 -8Q-56 1 -16 2" fill="none" stroke="white" stroke-width="3"/>
+<rect x="-15" y="-3" width="34" height="7" rx="2" fill="#253557"/>
+<path d="M-10 -2l4 5 4-5 4 5 4-5 4 5 4-5" stroke="#5de4eb" fill="none"/>
+<rect x="-19" y="-10" width="6" height="21" rx="3" fill="#ffd053"/>
+<rect x="16" y="-4" width="5" height="9" rx="1" fill="#ffd053"/></g>
+<path fill="#ffca99" d="M4 54Q-3 48 5 44L10 46Z"/></g>
+<path fill="#ff4558" d="M43 44Q16 30 -7 41L-19 24L-10 27L-12 21Q12 36 43 44Z"/>
 <path class="locks" fill="#593483" d="M32 14Q-1 3 3 29L0 38Q18 39 23 23L34 24Z"/><circle cx="25" cy="17" r="7" fill="#ffc347"/>
 <path fill="#ffceaa" d="M25 22Q24 46 46 46Q67 46 63 22Q59 1 36 11Z"/>
 <path fill="#593483" d="M27 42Q12 20 30 8Q52 -5 66 18L68 26Q55 24 50 14L48 24L40 19Q39 31 27 42Z"/>
 <path stroke="#ad78e2" stroke-width="3" fill="none" d="M32 14Q39 9 47 11"/>
 <circle cx="30" cy="34" r="5" fill="#ffceaa"/>
 <g class="eyes" fill="#201832" stroke="none"><ellipse cx="45" cy="31" rx="3.5" ry="5.6"/><ellipse cx="59" cy="30" rx="2.9" ry="5"/><circle fill="white" cx="46" cy="29" r="1.5"/><circle fill="white" cx="60" cy="28" r="1.3"/><ellipse fill="#f4948c" cx="41" cy="38" rx="4" ry="2"/><path d="M49 37q4 5 8-1" fill="none" stroke="#462632"/></g>
-<path fill="#ffc43e" d="M28 41Q37 47 52 44L50 50Q34 54 26 46Z"/>
-<g class="letter"><rect x="46" y="43" width="63" height="33" rx="4" fill="#fff8df"/><path d="M48 46L77 63L107 46M48 73L66 59M107 73L89 59" fill="none" stroke="#dab278"/><circle class="seal" cx="77" cy="61" r="6" fill="#da233b" stroke="none"/><g class="caption" stroke="none"><rect x="48" y="50" width="59" height="20" fill="#fff8df"/><text x="77.5" y="65" font-family="Arial,sans-serif" font-weight="bold" font-size="14" text-anchor="middle" fill="#251832">Resume</text></g><circle cx="49" cy="65" r="5" fill="#ffceaa"/></g><path d="M33 54L38 63L44 64" stroke="#f04b62" stroke-width="9" fill="none"/>
+<path fill="#ff4558" d="M28 41Q37 47 52 44L50 50Q34 54 26 46Z"/>
+<g class="letter"><rect x="46" y="43" width="63" height="33" rx="4" fill="#fff8df"/><path d="M48 46L77 63L107 46M48 73L66 59M107 73L89 59" fill="none" stroke="#dab278"/><circle class="seal" cx="77" cy="61" r="6" fill="#da233b" stroke="none"/><g class="caption" stroke="none"><rect x="48" y="50" width="59" height="20" fill="#fff8df"/><text x="77.5" y="65" font-family="Arial,sans-serif" font-weight="bold" font-size="14" text-anchor="middle" fill="#251832">Resume</text></g><circle cx="49" cy="65" r="5" fill="#ffceaa"/></g><path d="M33 54L38 63L44 64" stroke="#137c91" stroke-width="9" fill="none"/>
 </g></g></g></svg>
 </button>
 <dialog aria-labelledby="title"><button id="close" aria-label="Close">×</button><div id="body"></div></dialog>
@@ -299,26 +293,26 @@ addEventListener('scroll',highlight,{passive:true})
 addEventListener('resize',highlight)
 highlight()
 
-const couriers=$('#resume')
+const courier=$('#resume')
 let cursor=null,frame=0
-function trackCouriers(){
+function trackCourier(){
  frame=0
  if(!cursor||d.open)return
- const box=couriers.getBoundingClientRect()
+ const box=courier.getBoundingClientRect()
  const distance=Math.hypot(cursor.x-box.left-box.width/2,cursor.y-box.top-box.height/2)
- const near=distance<(couriers.classList.contains('near')?110:93)
- couriers.classList.toggle('near',near)
- if(!near&&!matchMedia('(prefers-reduced-motion: reduce)').matches)frame=requestAnimationFrame(trackCouriers)
+ const near=distance<(courier.classList.contains('near')?110:93)
+ courier.classList.toggle('near',near)
+ if(!near&&!matchMedia('(prefers-reduced-motion: reduce)').matches)frame=requestAnimationFrame(trackCourier)
 }
-function clearCursor(){cursor=null;couriers.classList.remove('near');cancelAnimationFrame(frame);frame=0}
+function clearCursor(){cursor=null;courier.classList.remove('near');cancelAnimationFrame(frame);frame=0}
 window.addEventListener('pointermove',e=>{
  if(e.pointerType==='touch'){clearCursor();return}
  cursor={x:e.clientX,y:e.clientY}
- if(!frame)frame=requestAnimationFrame(trackCouriers)
+ if(!frame)frame=requestAnimationFrame(trackCourier)
 },{passive:true})
 document.documentElement.addEventListener('pointerleave',clearCursor)
 window.addEventListener('blur',clearCursor)
-d.addEventListener('close',()=>{cancelAnimationFrame(frame);trackCouriers()})
+d.addEventListener('close',()=>{cancelAnimationFrame(frame);trackCourier()})
 const resumePDF='Preet-Shah-Resume.pdf'
 $('#resume').onclick=()=>{
 if(resumePDF){modal('Preet Shah · Resume','<div class="actions"><a class="btn primary" href="'+resumePDF+'" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="'+resumePDF+'" download="Preet-Shah-Resume.pdf">Download</a></div><a href="'+resumePDF+'" target="_blank" rel="noopener" aria-label="View full résumé PDF"><img src="resume-preview.png" alt="Preet Shah résumé, page 1 of 1" style="display:block;width:100%;margin-top:16px"></a>');return}
