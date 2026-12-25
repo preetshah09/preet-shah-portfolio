@@ -145,9 +145,9 @@ dialog:has([download]){width:min(96vw,890px);max-height:91dvh}dialog:has([downlo
 @media(max-width:760px){#skills .grid{gap:16px}}
 #resume{width:94px;height:94px}
 #resume .runArt,#resume .sketch{position:absolute;inset:0;pointer-events:none}
-.runArt{background:url(courier.png) 0 0/400% 200% no-repeat;animation:mangaRun .68s steps(1,end) infinite;filter:drop-shadow(0 0 2px #fff9) drop-shadow(0 3px 4px #000a)}
+.runArt{background:url(courier.png?v=color1) 0 0/400% 200% no-repeat;animation:mangaRun .68s steps(1,end) infinite;filter:drop-shadow(0 0 2px #fff9) drop-shadow(0 3px 4px #000a)}
 @keyframes mangaRun{0%{background-position:0 0}12.5%{background-position:33.333% 0}25%{background-position:66.667% 0}37.5%{background-position:100% 0}50%{background-position:0 100%}62.5%{background-position:33.333% 100%}75%{background-position:66.667% 100%}87.5%{background-position:100% 100%}}
-.sketch{opacity:0;background:url(portrait.png) center 15%/cover;border-radius:50%;border:2px solid #ff3346;box-shadow:0 0 14px #e5091466;transition:opacity .12s}
+.sketch{opacity:0;background:url(portrait.png?v=color1) center 15%/cover;border-radius:50%;border:2px solid #ff3346;box-shadow:0 0 14px #e5091466;transition:opacity .12s}
 .sketch b{position:absolute;bottom:-3px;left:50%;transform:translateX(-50%);font:bold 14px Arial;color:#211619;letter-spacing:0;background:#fff8e7;padding:4px 10px;border-radius:4px;box-shadow:0 2px 5px #0008}
 #resume:is(.near,:active,:focus-visible){animation-play-state:paused;opacity:1!important}
 #resume:is(.near,:active,:focus-visible) .runArt{opacity:0;animation-play-state:paused}
