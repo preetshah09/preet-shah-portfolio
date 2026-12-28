@@ -276,9 +276,9 @@ function resumeRun(){courier.classList.remove('facing')}
 courier.addEventListener('pointerleave',resumeRun)
 courier.addEventListener('pointercancel',resumeRun)
 window.addEventListener('blur',resumeRun)
-const resumePDF='Preet-Shah-Resume.pdf'
+const resumePDF='Preet-Shah-Resume.pdf?v=b1ed01c6'
 $('#resume').onclick=()=>{
-if(resumePDF){modal('Preet Shah · Resume','<div class="actions"><a class="btn primary" href="'+resumePDF+'" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="'+resumePDF+'" download="Preet-Shah-Resume.pdf">Download</a></div><a href="'+resumePDF+'" target="_blank" rel="noopener" aria-label="View full résumé PDF"><img src="resume-preview.png" alt="Preet Shah résumé, page 1 of 1" style="display:block;width:100%;margin-top:16px"></a>');return}
+if(resumePDF){modal('Preet Shah · Resume','<div class="actions"><a class="btn primary" href="'+resumePDF+'" target="_blank" rel="noopener">Open PDF</a><a class="btn" href="'+resumePDF+'" download="Preet-Shah-Resume.pdf">Download</a></div><a href="'+resumePDF+'" target="_blank" rel="noopener" aria-label="View full résumé PDF"><img src="resume-preview.png?v=b1ed01c6" alt="Preet Shah résumé, page 1 of 1" style="display:block;width:100%;margin-top:16px"></a>');return}
 modal('Preet Shah','<div class="resumeSheet"><b>Data Analyst · Dallas, TX</b><p>Three years of experience in healthcare and pharmaceutical analytics, reporting and data engineering.</p><h3>Experience</h3>'+Array.from(document.querySelectorAll('#experience article'),a=>'<p><b>'+a.querySelector('.epTitle strong').textContent+'</b> · '+a.querySelector('small').textContent+'</p>'+'<p>'+a.querySelector('.synopsis').textContent+'</p>').join('')+'<h3>Technical skills</h3><p>SQL, Python, Power BI, dbt, PySpark, Databricks, Snowflake, Azure, HTML, CSS, JavaScript and Figma.</p><h3>Education</h3><p>MS in Computer Science · University of Texas at Arlington · 2026 · GPA 3.7/4.0</p><a class="btn primary" href="mailto:shahpreetparimal@gmail.com">Email me</a></div>')
 }
 </script></html>
